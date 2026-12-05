@@ -41,6 +41,14 @@ Optimized llama.cpp configuration for running **Qwen4-35B-A3B** with **256K cont
 
 ## 🎯 Performance
 
+### Measured Performance (Dual RTX 3090, llama.cpp b12977)
+- **Generation Speed**: ~107 tokens/second
+- **Prompt Processing**: ~86 tokens/second
+- **MTP Speculative Decoding**: 34% draft acceptance rate (100/294 tokens)
+- **First Token Latency**: ~116ms (short prompts)
+
+*Note: Actual performance varies based on prompt complexity, context length, and sampling parameters.*
+
 ### Memory Usage
 - **GPU VRAM**: ~32GB used (16GB free headroom)
 - **System RAM**: ~29GB used (32GB available)
