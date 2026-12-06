@@ -1,3 +1,7 @@
+<div align="center">
+<img src="assets/banner.svg" alt="Qwen4 on dual RTX 3090s — tokens flowing over PCIe with animated throughput bars" width="100%"/>
+</div>
+
 # Qwen4-35B-A3B llama.cpp Setup
 
 Optimized llama.cpp configuration for running **Qwen4-35B-A3B** with **256K context** on dual RTX 3090 GPUs.

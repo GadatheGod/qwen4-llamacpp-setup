@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101018"/><stop offset="100%" stop-color="#07070c"/>
+    </linearGradient>
+    <path id="pcie" d="M 380 118 L 620 118"/>
+  </defs>
+  <rect width="1000" height="260" rx="16" fill="url(#bg)" stroke="#26263a"/>
+
+  <text x="60" y="60" font-family="'Segoe UI',sans-serif" font-size="28" font-weight="800" fill="#ffb347">Qwen4-35B-A3B on llama.cpp</text>
+  <text x="62" y="90" font-family="'Segoe UI',sans-serif" font-size="15" fill="#9aa3c7">256K context · dual RTX 3090 · tuned &amp; documented</text>
+
+  <!-- two GPUs -->
+  <g font-family="'Segoe UI',sans-serif">
+    <g transform="translate(240,118)">
+      <rect x="-140" y="-38" width="280" height="76" rx="10" fill="#14141f" stroke="#3a3a55" stroke-width="1.5"/>
+      <rect x="-120" y="-22" width="90" height="44" rx="6" fill="#1d1d2e" stroke="#4a4a6a"/>
+      <circle cx="60" cy="-10" r="14" fill="none" stroke="#5a5a7a" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" from="0 60 -10" to="360 60 -10" dur="1.2s" repeatCount="indefinite"/>
+        <line x1="60" y1="-10" x2="60" y2="-22" stroke="#8a8ab0" stroke-width="3"/>
+      </circle>
+      <text x="-75" y="4" text-anchor="middle" font-size="13" font-weight="700" fill="#9aa3c7">RTX 3090</text>
+      <text x="0" y="58" text-anchor="middle" font-size="11" fill="#5a5a7a">GPU 0 · layers 0–31</text>
+    </g>
+    <g transform="translate(760,118)">
+      <rect x="-140" y="-38" width="280" height="76" rx="10" fill="#14141f" stroke="#3a3a55" stroke-width="1.5"/>
+      <rect x="30" y="-22" width="90" height="44" rx="6" fill="#1d1d2e" stroke="#4a4a6a"/>
+      <circle cx="-60" cy="-10" r="14" fill="none" stroke="#5a5a7a" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" from="360 -60 -10" to="0 -60 -10" dur="1.2s" repeatCount="indefinite"/>
+        <line x1="-60" y1="-10" x2="-60" y2="-22" stroke="#8a8ab0" stroke-width="3"/>
+      </circle>
+      <text x="75" y="4" text-anchor="middle" font-size="13" font-weight="700" fill="#9aa3c7">RTX 3090</text>
+      <text x="0" y="58" text-anchor="middle" font-size="11" fill="#5a5a7a">GPU 1 · layers 32–64</text>
+    </g>
+  </g>
+
+  <!-- PCIe bridge + flowing tokens -->
+  <use href="#pcie" stroke="#2a2a42" stroke-width="3"/>
+  <text x="500" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#5a5a7a">PCIe peer-to-peer</text>
+  <circle r="4" fill="#ffb347"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#pcie"/></animateMotion></circle>
+  <circle r="4" fill="#5ad0ff"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#pcie" rotate="auto-reverse"/></animateMotion></circle>
+
+  <!-- throughput readout -->
+  <g font-family="monospace" font-size="13">
+    <text x="60" y="225" fill="#4a4a6a">prefill</text>
+    <rect x="120" y="213" width="0" height="12" rx="3" fill="#ffb347">
+      <animate attributeName="width" values="0;300;240;300" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="60" y="248" fill="#4a4a6a">decode</text>
+    <rect x="120" y="236" width="0" height="12" rx="3" fill="#5ad0ff">
+      <animate attributeName="width" values="0;180;220;180" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="700" y="235" fill="#5a5a7a" font-size="12">262,144 tokens of context</text>
+  </g>
+</svg>
